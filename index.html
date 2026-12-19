@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="Your personal gym workout and weight tracker.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<title>Gym Tracker</title>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="mark">Ｇ</span><div><h1>Gym Tracker</h1><p>Your training, your progress.</p></div></div>
+  <button id="installBtn" class="install" hidden>Install app</button>
+</header>
+<main>
+  <section class="hero">
+    <div><p class="eyebrow">TRAIN SMARTER</p><h2>Make every rep count.</h2><p>Log your weights, track your sessions and watch your strength grow.</p></div>
+    <div class="hero-icon">🏋️</div>
+  </section>
+  <nav class="tabs" aria-label="Sections">
+    <button class="tab active" data-tab="workout">Workout</button>
+    <button class="tab" data-tab="progress">Progress</button>
+    <button class="tab" data-tab="records">Records</button>
+  </nav>
+  <section id="workout" class="panel">
+    <div class="section-head"><div><p class="eyebrow">YOUR PLAN</p><h2>Exercise log</h2></div><span class="pill">Weights in kg</span></div>
+    <div class="filters" id="filters"></div>
+    <div id="exerciseList" class="exercise-list"></div>
+    <p class="hint">Enter the weight you used today, then save your session. For bodyweight exercises, leave the weight blank.</p>
+    <button id="saveSession" class="primary">Save workout session</button>
+  </section>
+  <section id="progress" class="panel" hidden>
+    <div class="section-head"><div><p class="eyebrow">OVER TIME</p><h2>Weekly progress</h2></div></div>
+    <div id="progressSummary" class="stats"></div>
+    <div class="table-wrap"><table><thead><tr><th>Exercise</th><th>Latest</th><th>Previous</th><th>Change</th></tr></thead><tbody id="progressRows"></tbody></table></div>
+    <p class="hint">Progress is based on your most recently saved sessions.</p>
+  </section>
+  <section id="records" class="panel" hidden>
+    <div class="section-head"><div><p class="eyebrow">PERSONAL BESTS</p><h2>Your records</h2></div></div>
+    <div id="recordsList" class="record-list"></div>
+    <div class="danger-zone"><h3>Data & backup</h3><p>Your entries stay on this device. Export a backup before changing phones or clearing browser data.</p><div class="actions"><button id="exportBtn" class="secondary">Export backup</button><label class="secondary file-label">Import backup<input id="importFile" type="file" accept="application/json"></label></div><button id="clearBtn" class="text-danger">Clear all workout data</button></div>
+  </section>
+</main>
+<footer>Built for consistency. Rest, recover and use good technique.</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
